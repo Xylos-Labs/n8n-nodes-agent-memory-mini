@@ -1,0 +1,58 @@
+{
+  "name": "n8n-nodes-agent-memory-mini",
+  "version": "0.1.0",
+  "description": "n8n community node for agent-memory-mini: remember and recall notes in a local-first store through its HTTP server. Created by Umesh Tharuka Malaviarachchi at Xylos Labs.",
+  "license": "MIT",
+  "author": {
+    "name": "Umesh Tharuka Malaviarachchi"
+  },
+  "homepage": "https://github.com/Xylos-Labs/n8n-nodes-agent-memory-mini",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Xylos-Labs/n8n-nodes-agent-memory-mini.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Xylos-Labs/n8n-nodes-agent-memory-mini/issues"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "agent-memory",
+    "memory",
+    "local-first",
+    "llm",
+    "ai-agents"
+  ],
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/AgentMemoryApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/AgentMemory/AgentMemory.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "n8n-workflow": "^1.0.0",
+    "typescript": "^5.0.0"
+  }
+}
